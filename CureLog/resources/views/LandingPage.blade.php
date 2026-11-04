@@ -26,7 +26,7 @@
      NAVBAR
 ========================================================= --}}
 
-<header class="navbar">
+<header class="navbar app-navbar">
 
     <div class="container nav-inner">
 
@@ -61,6 +61,22 @@
         <div class="nav-actions">
 
             @auth
+
+                <a
+                    href="{{ route('medications.index') }}"
+                    class="btn btn-primary btn-small"
+                >
+                    Obat Saya
+                </a>
+
+                @include('partials.notification-link')
+
+                <a
+                    href="{{ route('care.index') }}"
+                    class="btn btn-outline btn-small"
+                >
+                    Keluarga
+                </a>
 
                 <a
                     href="{{ route('profile') }}"
@@ -194,6 +210,8 @@
 
         {{-- HERO PREVIEW --}}
         <div class="hero-card">
+
+            <span class="hero-card-caption">Contoh tampilan</span>
 
             <div class="card-header">
 

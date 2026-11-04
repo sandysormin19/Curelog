@@ -53,6 +53,15 @@ class AuthController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
+        // Kode referral yang tidak dikenal diabaikan, agar tidak menghalangi pendaftaran.
+        $referrerId = is_string($request->input('ref'))
+            ? User::where('referral_code', strtoupper($request->input('ref')))->value('id')
+            : null;
+
+        if ($referrerId) {
+            $user->forceFill(['referred_by' => $referrerId])->save();
+        }
+
         Auth::login($user);
 
         $request->session()->regenerate();

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Services\CareContext;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer(['layouts.app', 'medications.*'], function ($view) {
+            $view->with('carePatient', app(CareContext::class)->activePatient(request()));
+        });
     }
 }

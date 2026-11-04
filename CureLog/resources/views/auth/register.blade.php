@@ -37,6 +37,8 @@
         <form method="POST" action="{{ route('register') }}">
             @csrf
 
+            <input type="hidden" name="ref" value="{{ old('ref', is_string(request('ref')) ? request('ref') : '') }}">
+
             <div class="form-group">
                 <label for="name">Nama</label>
                 <input
