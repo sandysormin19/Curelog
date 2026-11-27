@@ -1,6 +1,6 @@
 {
-    "buildCommand": "npm install && npm run build",
-    "installCommand": "composer install --no-dev --prefer-dist --optimize-autoloader",
+    "buildCommand": "composer install --prefer-dist --optimize-autoloader && php artisan package:discover --ansi && npm install && npm run build",
+    "installCommand": "composer install --prefer-dist --optimize-autoloader && php artisan package:discover --ansi",
     "builds": [
         {
             "src": "api/index.php",
