@@ -13,7 +13,12 @@
     ],
     "routes": [
         {
-            "handle": "filesystem"
+            "src": "/(css|build|images|fonts)/(.*)",
+            "dest": "/public/$1/$2"
+        },
+        {
+            "src": "/robots.txt",
+            "dest": "/public/robots.txt"
         },
         {
             "src": "/(.*)",
