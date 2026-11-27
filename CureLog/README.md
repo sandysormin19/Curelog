@@ -57,3 +57,33 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Deploy ke Vercel
+
+CureLog memerlukan database eksternal; SQLite lokal tidak persisten pada Vercel dan tidak boleh dipakai untuk production.
+
+1. Buat database PostgreSQL atau MySQL yang dapat diakses dari internet (contoh: Neon, Supabase, atau provider lain).
+2. Isi environment variable Vercel:
+    - `APP_NAME=CureLog`
+    - `APP_ENV=production`
+    - `APP_DEBUG=false`
+    - `APP_URL=https://domain-vercel-kamu.vercel.app`
+    - `APP_KEY` dari hasil `php artisan key:generate --show`
+    - `DB_CONNECTION=pgsql` atau `mysql`
+    - `DB_URL=...` sesuai connection string provider
+    - `SESSION_DRIVER=database`
+    - `CACHE_STORE=database`
+    - `QUEUE_CONNECTION=sync`
+    - `LOG_CHANNEL=stderr`
+    - `SESSION_SECURE_COOKIE=true`
+3. Pastikan database tersedia migrasinya. Jalankan sekali dari terminal lokal yang memiliki akses ke database:
+
+```powershell
+php artisan migrate --force
+php artisan optimize
+```
+
+4. Import repository ke Vercel. Vercel akan menjalankan `composer install`, `npm install`, dan `npm run build` berdasarkan `vercel.json`.
+5. Setelah deployment berhasil, buka `/up` untuk health check.
+
+Catatan: filesystem Vercel bersifat ephemeral. Gunakan object storage/S3 untuk file persisten dan jangan mengandalkan tabel file atau penyimpanan lokal server.

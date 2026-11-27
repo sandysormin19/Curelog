@@ -45,7 +45,7 @@ class ProviderController extends Controller
     {
         return $query
             ->orderByRaw(
-                'CASE WHEN is_sponsored = 1 OR sponsored_until > ? THEN 0 ELSE 1 END',
+                'CASE WHEN is_sponsored = TRUE OR sponsored_until > ? THEN 0 ELSE 1 END',
                 [now()->format('Y-m-d H:i:s')]
             )
             ->orderBy('name');

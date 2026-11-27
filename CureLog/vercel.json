@@ -1,0 +1,23 @@
+{
+    "buildCommand": "npm install && npm run build",
+    "installCommand": "composer install --no-dev --prefer-dist --optimize-autoloader",
+    "builds": [
+        {
+            "src": "api/index.php",
+            "use": "vercel-php@0.7.4"
+        },
+        {
+            "src": "public/**",
+            "use": "@vercel/static"
+        }
+    ],
+    "routes": [
+        {
+            "handle": "filesystem"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.php"
+        }
+    ]
+}
