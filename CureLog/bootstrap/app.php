@@ -58,8 +58,4 @@ $app = Application::configure(basePath: dirname(__DIR__))
 
 $app->useStoragePath($storagePath);
 
-if (getenv('VERCEL') !== false) {
-    $app->make('url')->forceScheme('https');
-}
-
 return $app;
