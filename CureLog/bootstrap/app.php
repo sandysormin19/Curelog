@@ -38,8 +38,9 @@ $app = Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
-    });
+    })
+    ->create();
 
 $app->useStoragePath($storagePath);
 
-return $app->create();
+return $app;
