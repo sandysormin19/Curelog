@@ -1,6 +1,6 @@
 {
-    "buildCommand": "composer install --prefer-dist --optimize-autoloader && php artisan package:discover --ansi && npm install && npm run build",
-    "installCommand": "composer install --prefer-dist --optimize-autoloader && php artisan package:discover --ansi",
+    "buildCommand": "rm -f bootstrap/cache/packages.php bootstrap/cache/services.php && composer install --prefer-dist --optimize-autoloader && php artisan package:discover --ansi && npm install && npm run build",
+    "installCommand": "rm -f bootstrap/cache/packages.php bootstrap/cache/services.php && composer install --prefer-dist --optimize-autoloader && php artisan package:discover --ansi",
     "builds": [
         {
             "src": "api/index.php",
