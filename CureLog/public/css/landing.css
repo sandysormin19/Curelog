@@ -204,6 +204,65 @@ a {
     font-weight: 800;
 }
 
+.store-coming {
+    margin-top: 26px;
+}
+
+.store-coming-label {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.store-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.store-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 165px;
+    min-height: 60px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    color: var(--text);
+    text-align: left;
+    cursor: not-allowed;
+}
+
+.store-badge:disabled {
+    opacity: 1;
+}
+
+.store-badge svg {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 auto;
+}
+
+.store-badge-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.store-badge-copy span {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.store-badge-copy strong {
+    font-size: 14px;
+}
+
 .hero-card {
     padding: 25px;
     border: 1px solid var(--border);
