@@ -10,151 +10,112 @@
 </head>
 <body>
 
-<header class="navbar">
+<header class="navbar app-navbar">
     <div class="container nav-inner">
         <a href="{{ url('/') }}" class="logo">
             <span class="logo-icon">+</span>
             <span>Cure Log</span>
         </a>
 
-        <nav class="nav-menu">
-            <a href="{{ url('/') }}#solusi">Solusi</a>
-            <a href="{{ url('/') }}#untuk-siapa">Untuk Siapa</a>
-            <a href="{{ url('/') }}#feedback">Feedback</a>
-        </nav>
-
         <div class="nav-actions">
+            @auth
+                <a href="{{ route('medications.index') }}" class="btn btn-primary btn-small">Obat Saya</a>
+            @endauth
+
             <a href="{{ url('/') }}" class="btn btn-outline btn-small">Kembali</a>
         </div>
     </div>
 </header>
 
-<main>
-    <section class="custom-feature-hero">
-        <div class="container custom-feature-wrap">
-            <div class="custom-feature-copy">
-                <span class="eyebrow">CUSTOMIZE</span>
-                <h1>Atur fitur sesuai kebutuhan keluarga Anda</h1>
-                <p>
-                    Pilih fitur yang paling penting bagi kebutuhan pengingat obat di rumah.
-                    Preferensi ini akan tersimpan di browser Anda, tanpa mengubah contoh landing page utama.
-                </p>
-            </div>
+<main class="profile-page">
 
-            <div class="custom-feature-panel">
-                <div class="custom-feature-item active">
-                    <div>
-                        <span class="feature-tag">Prioritas 1</span>
-                        <h3>Pengingat Obat</h3>
-                    </div>
-                    <button type="button">Aktif</button>
-                </div>
+    <div class="container profile-container">
 
-                <div class="custom-feature-item">
-                    <div>
-                        <span class="feature-tag">Prioritas 2</span>
-                        <h3>Jadwal Keluarga</h3>
-                    </div>
-                    <button type="button">Aktif</button>
-                </div>
+        <div class="profile-heading">
 
-                <div class="custom-feature-item">
-                    <div>
-                        <span class="feature-tag">Prioritas 3</span>
-                        <h3>Bandingkan Harga Obat</h3>
-                    </div>
-                    <button type="button">Nonaktif</button>
-                </div>
+            <span class="eyebrow">CUSTOMIZE</span>
 
-                <div class="custom-feature-item">
-                    <div>
-                        <span class="feature-tag">Prioritas 4</span>
-                        <h3>Catatan Kesehatan</h3>
-                    </div>
-                    <button type="button">Aktif</button>
-                </div>
-            </div>
+            <h1>Kustom Fitur</h1>
+
+            <p>
+                Sesuaikan cara Cure Log mengingatkan Anda. Notifikasi di dalam web selalu aktif,
+                dan pengaturan ini tersimpan di akun Anda.
+            </p>
+
         </div>
-    </section>
 
-    <section class="section section-soft">
-        <div class="container custom-feature-grid">
-            <div class="custom-option-card">
-                <span class="eyebrow">PILIHAN</span>
-                <h2>Yang ingin ditampilkan</h2>
+        @auth
 
-                <form id="feature-form" class="feature-form">
+            @include('partials.flash')
+
+            @php($user = auth()->user())
+
+            <section class="profile-card">
+
+                <form method="POST" action="{{ route('customize.features.update') }}" class="profile-form">
+
+                    @csrf
+                    @method('PUT')
+
+                    <span class="profile-card-label">EMAIL PENGINGAT</span>
+
                     <label class="checkbox-row">
-                        <input type="checkbox" name="feature" value="Pengingat minum obat" checked>
-                        <span>Pengingat minum obat</span>
+                        <input type="checkbox" name="email_dose_reminders" value="1" @checked($user->email_dose_reminders)>
+                        <span>Email pengingat minum obat</span>
                     </label>
 
                     <label class="checkbox-row">
-                        <input type="checkbox" name="feature" value="Riwayat pengingat" checked>
-                        <span>Riwayat pengingat</span>
+                        <input type="checkbox" name="email_missed_alerts" value="1" @checked($user->email_missed_alerts)>
+                        <span>Email saat dosis orang tua terlewat (untuk caregiver)</span>
                     </label>
 
                     <label class="checkbox-row">
-                        <input type="checkbox" name="feature" value="Pengelolaan stok obat">
-                        <span>Pengelolaan stok obat</span>
+                        <input type="checkbox" name="email_stock_alerts" value="1" @checked($user->email_stock_alerts)>
+                        <span>Email saat stok obat hampir habis</span>
                     </label>
+
+                    <span class="profile-card-label">MODE LANSIA</span>
 
                     <label class="checkbox-row">
-                        <input type="checkbox" name="feature" value="Notifikasi keluarga" checked>
-                        <span>Notifikasi keluarga</span>
+                        <input type="checkbox" name="senior_mode" value="1" @checked($user->senior_mode)>
+                        <span>Aktifkan mode lansia</span>
                     </label>
 
-                    <label class="checkbox-row">
-                        <input type="checkbox" name="feature" value="Bandingkan harga obat">
-                        <span>Bandingkan harga obat</span>
-                    </label>
+                    <small class="plan-note">
+                        Pengingat akan berisi tautan ke halaman berhuruf besar dengan tombol "Sudah Diminum",
+                        yang bisa dibuka tanpa login selama {{ \App\Http\Controllers\SeniorController::LINK_VALID_HOURS }} jam.
+                        Siapa pun yang memegang tautan itu bisa melihat dan mengonfirmasi obat hari ini,
+                        jadi jangan meneruskannya ke orang lain.
+                    </small>
 
-                    <div class="feature-actions">
-                        <button type="submit" class="btn btn-primary">Simpan Preferensi</button>
-                        <button type="button" class="btn btn-outline" id="reset-features">Reset</button>
+                    <div class="profile-form-actions">
+                        <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
                     </div>
+
                 </form>
-            </div>
 
-            <div class="custom-option-card">
-                <span class="eyebrow">PENGATURAN</span>
-                <h2>Sesuaikan dengan kebutuhan</h2>
+                @if ($user->senior_mode)
+                    <a href="{{ route('senior.open') }}" class="advice-doctor-link">Buka mode lansia →</a>
+                @endif
 
-                <div class="toggle-row">
-                    <span>Notifikasi SMS</span>
-                    <label class="switch">
-                        <input type="checkbox" class="setting-toggle" data-setting="sms" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
+            </section>
 
-                <div class="toggle-row">
-                    <span>Pengingat WhatsApp</span>
-                    <label class="switch">
-                        <input type="checkbox" class="setting-toggle" data-setting="whatsapp" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
+        @else
 
-                <div class="toggle-row">
-                    <span>Riwayat konsumsi obat</span>
-                    <label class="switch">
-                        <input type="checkbox" class="setting-toggle" data-setting="history">
-                        <span class="slider"></span>
-                    </label>
-                </div>
+            <section class="profile-card medication-empty">
 
-                <div class="feature-summary">
-                    <h3>Preferensi aktif</h3>
-                    <ul id="feature-summary-list">
-                        <li>Pengingat minum obat</li>
-                        <li>Riwayat pengingat</li>
-                        <li>Notifikasi keluarga</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+                <h2>Masuk untuk mengatur</h2>
+
+                <p>Pengaturan pengingat tersimpan di akun Anda.</p>
+
+                <a href="{{ route('login') }}" class="btn btn-primary">Masuk</a>
+
+            </section>
+
+        @endauth
+
+    </div>
+
 </main>
 
 <footer class="footer">
@@ -170,101 +131,5 @@
     </div>
 </footer>
 
-<script>
-    const STORAGE_KEY = 'curelog_custom_features';
-    const form = document.getElementById('feature-form');
-    const summaryList = document.getElementById('feature-summary-list');
-    const resetBtn = document.getElementById('reset-features');
-
-    const defaultFeatures = [
-        'Pengingat minum obat',
-        'Riwayat pengingat',
-        'Notifikasi keluarga'
-    ];
-
-    function renderSummary(items) {
-        if (!summaryList) return;
-
-        summaryList.innerHTML = '';
-
-        if (!items.length) {
-            summaryList.innerHTML = '<li>Belum ada fitur yang dipilih.</li>';
-            return;
-        }
-
-        items.forEach((item) => {
-            const li = document.createElement('li');
-            li.textContent = item;
-            summaryList.appendChild(li);
-        });
-    }
-
-    function loadFromStorage() {
-        const saved = localStorage.getItem(STORAGE_KEY);
-
-        if (!saved) {
-            renderSummary(defaultFeatures);
-            return;
-        }
-
-        try {
-            const parsed = JSON.parse(saved);
-            const features = Array.isArray(parsed) ? parsed : defaultFeatures;
-
-            const checkboxes = document.querySelectorAll('input[name="feature"]');
-            checkboxes.forEach((checkbox) => {
-                checkbox.checked = features.includes(checkbox.value);
-            });
-
-            renderSummary(features.filter(Boolean));
-        } catch (error) {
-            renderSummary(defaultFeatures);
-        }
-    }
-
-    function saveFeatures() {
-        const selected = [...document.querySelectorAll('input[name="feature"]:checked')]
-            .map((input) => input.value);
-
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(selected));
-        renderSummary(selected);
-    }
-
-    if (form) {
-        form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            saveFeatures();
-            const button = form.querySelector('button[type="submit"]');
-            button.textContent = 'Tersimpan';
-            setTimeout(() => {
-                button.textContent = 'Simpan Preferensi';
-            }, 1200);
-        });
-    }
-
-    if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-            const checkboxes = document.querySelectorAll('input[name="feature"]');
-            checkboxes.forEach((checkbox) => {
-                checkbox.checked = defaultFeatures.includes(checkbox.value);
-            });
-
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultFeatures));
-            renderSummary(defaultFeatures);
-        });
-    }
-
-    document.querySelectorAll('.setting-toggle').forEach((toggle) => {
-        toggle.addEventListener('change', function () {
-            const key = this.dataset.setting;
-            const value = this.checked;
-            const savedSettings = JSON.parse(localStorage.getItem('curelog_settings') || '{}');
-            savedSettings[key] = value;
-            localStorage.setItem('curelog_settings', JSON.stringify(savedSettings));
-        });
-    });
-
-    loadFromStorage();
-</script>
 </body>
 </html>

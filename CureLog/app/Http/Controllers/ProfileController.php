@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\HealthProfileRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -33,6 +34,16 @@ class ProfileController extends Controller
         return back()->with(
             'success',
             'Profil berhasil diperbarui.'
+        );
+    }
+
+    public function updateHealth(HealthProfileRequest $request)
+    {
+        $request->user()->healthProfile()->updateOrCreate([], $request->validated());
+
+        return back()->with(
+            'success',
+            'Profil kesehatan berhasil disimpan.'
         );
     }
 

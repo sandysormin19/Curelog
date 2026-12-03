@@ -26,7 +26,7 @@
 
 <body>
 
-<header class="navbar">
+<header class="navbar app-navbar">
 
     <div class="container nav-inner">
 
@@ -61,6 +61,22 @@
 
 
         <div class="nav-actions">
+
+            <a
+                href="{{ route('medications.index') }}"
+                class="btn btn-primary btn-small"
+            >
+                Obat Saya
+            </a>
+
+            @include('partials.notification-link')
+
+            <a
+                href="{{ route('care.index') }}"
+                class="btn btn-outline btn-small"
+            >
+                Keluarga
+            </a>
 
             <span class="user-greeting">
                 Halo, {{ auth()->user()->name }} 👋
@@ -251,6 +267,43 @@
                 </div>
 
             </form>
+
+        </section>
+
+
+        {{-- =====================================================
+             HEALTH PROFILE
+        ====================================================== --}}
+
+        @php($health = auth()->user()->healthProfile)
+
+        <section class="profile-card" id="profil-kesehatan">
+
+            <div class="profile-card-heading">
+
+                <div>
+
+                    <span class="profile-card-label">
+                        PROFIL KESEHATAN
+                    </span>
+
+                    <h2>
+                        Data Kesehatan
+                    </h2>
+
+                    <p>
+                        Data ini menjadi dasar personalisasi saran di Cure Log.
+                        @if ($health)
+                            Usia saat ini: <strong>{{ $health->age() }} tahun</strong>.
+                        @endif
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            @include('partials.health-form', ['health' => $health, 'action' => route('profile.health')])
 
         </section>
 
@@ -458,6 +511,18 @@
 
             <a href="{{ route('home') }}">
                 ← Kembali ke halaman utama
+            </a>
+
+            ·
+
+            <a href="{{ route('tickets.index') }}">
+                Pengaduan &amp; Saran
+            </a>
+
+            ·
+
+            <a href="{{ route('premium.index') }}">
+                Paket Premium
             </a>
 
         </div>

@@ -1,0 +1,28 @@
+{
+    "buildCommand": "rm -f bootstrap/cache/packages.php bootstrap/cache/services.php && composer install --prefer-dist --optimize-autoloader && php artisan package:discover --ansi && npm install && npm run build",
+    "installCommand": "rm -f bootstrap/cache/packages.php bootstrap/cache/services.php && composer install --prefer-dist --optimize-autoloader && php artisan package:discover --ansi",
+    "builds": [
+        {
+            "src": "api/index.php",
+            "use": "vercel-php@0.7.4"
+        },
+        {
+            "src": "public/**",
+            "use": "@vercel/static"
+        }
+    ],
+    "routes": [
+        {
+            "src": "/(css|build|images|fonts)/(.*)",
+            "dest": "/public/$1/$2"
+        },
+        {
+            "src": "/robots.txt",
+            "dest": "/public/robots.txt"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.php"
+        }
+    ]
+}

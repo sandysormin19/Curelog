@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+.idea
+.vscode
+node_modules
+storage/logs/*.log
+tests
+phpunit.xml
